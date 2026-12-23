@@ -13,6 +13,19 @@ dnf5 install -y fish \
   just \
   wl-clipboard
 
+# Infisical CLI, used by podman-quadlets to fetch secrets (`just secret`)
+cat >/etc/yum.repos.d/infisical-cli.repo <<'EOR'
+[infisical-cli]
+name=Infisical CLI
+baseurl=https://artifacts-cli.infisical.com/rpm/$basearch
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://artifacts-cli.infisical.com/infisical.gpg
+EOR
+dnf5 install -y infisical
+rm /etc/yum.repos.d/infisical-cli.repo
+
 # podman 6 please
 dnf5 install -y fedora-repos-rawhide && dnf5 upgrade -y --enablerepo=rawhide podman netavark crun
 dnf5 clean all
